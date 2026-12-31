@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naeem Sabir | Aspiring Front-End Developer in Lahore</title>
+<meta name="description" content="Explore Naeem Sabir’s student portfolio at UMT Lahore. Try three small browser projects and follow the learning behind them.">
+<meta name="theme-color" content="#0b1030"><link rel="icon" href="assets/cat.svg">
+<link rel="preload" href="assets/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/lahore.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="projects.js"></script><script defer src="main.js"></script>
+</head><body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header><div class="wrap bar">
+<a class="brand" aria-label="Naeem, home" href="#home"><img width="42" height="36" src="assets/cat.svg" alt="">Naeem</a>
+<nav aria-label="Main" id="nav"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#roadmap">Roadmap</a><a href="#journal">Journal</a><a href="#contact">Contact</a></nav>
+<a class="btn resume" download href="assets/Naeem-Sabir.pdf"><i data-icon="download"></i>Resume</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><i data-icon="menu"></i></button>
+</div></header>
+<main>
+<section id="home">
+<div class="sky" aria-hidden="true"><span class="meteor"></span></div>
+<div class="wrap intro">
+<div class="hello">Hello, I’m</div>
+<h1>Naeem Sabir</h1>
+<p class="role">Aspiring Front-End Developer</p>
+<p class="lead">I’m a Computer Science student at UMT Lahore. I build small web projects around everyday student life.</p>
+<div class="actions"><a class="btn gold" href="#projects"><i data-icon="folder"></i>View projects</a><a class="btn" href="#contact"><i data-icon="mail"></i>Contact me</a></div>
+</div>
+<button class="motion" aria-label="Pause animation" title="Pause animation"><i data-icon="pause"></i></button>
+</section>
+<section class="wrap block" id="projects">
+<div class="row"><h2>My projects</h2>
+<div class="filters" role="group" aria-label="Filter by category"><button aria-pressed="true">All</button><button aria-pressed="false">Tools</button><button aria-pressed="false">Creative</button><button aria-pressed="false">Study</button><button aria-label="Search projects" aria-expanded="false" id="searchToggle"><i data-icon="search"></i></button></div></div>
+<div id="searchBox" hidden><input type="search" aria-label="Search projects" placeholder="Search by name or feature"></div>
+<div id="cards"></div><div id="empty" hidden>No projects match your search. <button>Reset filters</button></div>
+<div id="count" class="sr" role="status"></div>
+<noscript>Turn on JavaScript to run the three projects and prepare an email. You can also use the email link below.</noscript>
+</section>
+<section class="wrap block split" id="about">
+<div><h2>About me</h2>
+<p>I’m in my eighth semester of Computer Science at the University of Management and Technology in Lahore. My experience so far comes from coursework and practice projects.</p>
+<p>I like tracking down small details that change how a page feels. A good example is what happens to the last rupee when three friends split a bill. I want the answer to be easy to check, even on a phone.</p>
+<h3>Why front-end development?</h3>
+<p>I like being able to see the result of a code change straight away. Front-end developers turn designs into working pages, connect controls to data and check that different people can use them.</p>
+<p>I’m aiming for an internship on a team building education or everyday productivity tools. I can practise layout and events here. Working with live data and testing changes with a team are my next steps.</p>
+<a class="link" href="https://developer.mozilla.org/en-US/curriculum/" target="_blank" rel="noopener noreferrer">Role and skills reference on MDN <i data-icon="out"></i></a>
+</div>
+<div><h3 id="skills">Skills and evidence</h3>
+<dl>
+<dt>HTML and CSS · Course practice</dt><dd>Semantic forms and responsive layouts. Try the <a href="#contact">contact form</a> on a narrow screen.</dd>
+<dt>JavaScript · Project practice</dt><dd>Input checks and arithmetic in <button data-open="chai">Chai Split</button>, drawing events in <button data-open="pixel">Pixel Pad</button> and time calculations in <button data-open="focus">Focus Grove</button>.</dd>
+<dt>Problem solving · Foundations</dt><dd>Breaking an awkward case into a repeatable check. See the <a href="#journal">learning journal</a>.</dd>
+<dt>Currently learning</dt><dd>Keyboard navigation and browser debugging. My priorities after that are API error handling and automated tests.</dd></dl>
+<h3>Education</h3><p>BS Computer Science, UMT Lahore<br>Semester 8, current undergraduate</p><p>Web Technologies connects page structure to JavaScript events. The drawing exercise helped me explore how an array can hold a picture.</p>
+</div></section>
+<aside class="wrap cv" id="resume" aria-label="Resume and profiles"><div><h3>Student resume</h3><p>BS Computer Science student exploring front-end development through three browser projects.</p></div><div class="actions"><a class="btn gold" href="assets/Naeem-Sabir.pdf" download><i data-icon="download"></i>Resume PDF</a><a class="btn" href="https://github.com/naeemsabir1" target="_blank" rel="noopener noreferrer">GitHub<i data-icon="out"></i></a></div></aside>
+<section class="wrap block split" id="roadmap"><div><h2>Career roadmap</h2><p>My next eight months start with the HTML, CSS and JavaScript behind these projects. I want to get better at finding problems before someone else runs into them.</p></div>
+<ol>
+<li><small>Months 1–2 · In progress</small><h3>Keyboard access</h3><p>Follow the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI patterns</a> and record a keyboard walkthrough of every project, including how focus returns on close.</p></li>
+<li><small>Months 3–4 · Planned</small><h3>Working with data</h3><p>Use the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch guide</a> to build a course finder. Capture loading, empty, offline and success states.</p></li>
+<li><small>Months 5–6 · Planned</small><h3>Repeatable tests</h3><p>Use the <a href="https://playwright.dev/docs/intro">Playwright guide</a> to write five tests myself. Publish passing results from two browsers with the code.</p></li>
+<li><small>Months 7–8 · Planned</small><h3>Internship preparation</h3><p>Review my work with a classmate using <a href="https://docs.github.com/en/get-started">GitHub</a>. Revise one case study, record a three-minute demo and track five applications.</p></li>
+</ol></section>
+<section class="wrap block split" id="journal"><div><h2>Learning journal</h2><p>Three notes from the project build on 31 December 2026.</p></div>
+<div>
+<details open><summary>Where does the last rupee go?</summary><small>31 Dec 2026 · JavaScript</small><p>Three equal payments of Rs 333 leave a rupee unpaid on a Rs 1,000 bill. Trying that example made the rounding problem obvious. Giving one person the remainder keeps the total correct. Next time I’d let friends choose who pays the extra rupee.</p><button data-open="chai">Try Chai Split</button></details>
+<details><summary>Can a drawing survive a resize?</summary><small>31 Dec 2026 · Canvas</small><p>A canvas has its own dimensions, which can differ from its size on screen. Mapping a tap using the displayed rectangle keeps it on the correct square. I’d test the corners first on a real touch screen.</p><button data-open="pixel">Try Pixel Pad</button></details>
+<details><summary>What if a timer ticks late?</summary><small>31 Dec 2026 · Browser timing</small><p>Counting callbacks assumes the tab runs on schedule. Comparing the current time with an end time lets the display catch up after a delay. I’d like to keep that end time across a reload too.</p><button data-open="focus">Try Focus Grove</button></details>
+</div></section>
+<section class="wrap block split" id="contact"><div><h2>Contact me</h2><p>Have a question about a project or a suggestion for my next one?</p><a class="link" href="mailto:f2022266117@umt.edu.pk">f2022266117@umt.edu.pk <i data-icon="out"></i></a><p class="fine">This form prepares a draft on your device. The site doesn’t store or send it. You’ll need to send it from your email app.</p></div>
+<form id="contactForm" novalidate>
+<div class="pair"><label>Name<input name="name" autocomplete="name" maxlength="60" required><span></span></label><label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required><span></span></label></div>
+<label>Subject<input name="subject" maxlength="90" required><span></span></label>
+<label>Message<textarea name="message" rows="4" maxlength="600" required></textarea><span></span></label>
+<button class="btn gold"><i data-icon="mail"></i>Prepare email</button><div id="draft" role="status"></div>
+</form></section>
+</main>
+<footer><div class="wrap row"><span>© 2026 Naeem Sabir</span><a href="#resume">Resume</a><a href="https://github.com/naeemsabir1/lahore-portfolio">Code &amp; credits</a><a href="#home">Back to top <i data-icon="up"></i></a></div></footer>
+<dialog aria-labelledby="projectTitle"><div class="dialogHead row"><h2 id="projectTitle"></h2><button class="close" aria-label="Close project"><i data-icon="close"></i></button></div><div class="inside"><div id="app"></div><article id="study"></article></div></dialog>
+</body></html>
