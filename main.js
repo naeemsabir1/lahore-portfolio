@@ -63,11 +63,15 @@ matchMedia("(max-width: 940px)").addEventListener("change", () =>
 const links = all("nav a");
 function track() {
   $("header").classList.toggle("solid", scrollY > 25);
-  const active =
-    window.innerHeight + scrollY >= document.documentElement.scrollHeight - 3
-      ? links.at(-1)
-      : links.findLast((a) => $(a.hash).getBoundingClientRect().top < 135) ||
-        links[0];
+  // The last section may never reach the header. Keep it active as errors resize the form.
+  const contactTop = $("#contact").getBoundingClientRect().top;
+  const atContact =
+    contactTop < innerHeight * 0.4 ||
+    window.innerHeight + scrollY >= document.documentElement.scrollHeight - 3;
+  const active = atContact
+    ? links.at(-1)
+    : links.findLast((a) => $(a.hash).getBoundingClientRect().top < 135) ||
+      links[0];
   if (!active.hasAttribute("aria-current")) {
     links.forEach((a) => a.removeAttribute("aria-current"));
     active.setAttribute("aria-current", "location");
@@ -75,6 +79,7 @@ function track() {
 }
 addEventListener("scroll", track, { passive: true });
 addEventListener("resize", track);
+new ResizeObserver(track).observe($("main"));
 track();
 
 // Each card and its case study share a single project record.
