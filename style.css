@@ -510,6 +510,7 @@ nav a[aria-current]::after {
   margin-top: auto;
 }
 .inspect {
+  text-decoration: none;
   margin-top: 20px;
   border-top: 1px solid var(--line);
   padding-top: 16px;
@@ -739,8 +740,8 @@ dialog::backdrop {
   padding: 22px;
 }
 .scene {
-  aspect-ratio: 2.65;
-  background-position-y: 48%;
+  aspect-ratio: 2;
+  background-position-y: 38%;
 }
 fieldset {
   border: 0;
@@ -806,6 +807,7 @@ canvas {
   overflow: hidden;
 }
 .plant {
+  aspect-ratio: 1.4;
   transition: transform 1s steps(4);
 }
 #clock {
@@ -1103,5 +1105,74 @@ progress {
 @keyframes arrive {
   from {
     translate: 0 10px;
+  }
+}
+
+dialog {
+  scroll-padding-top: 85px;
+}
+.evidence {
+  padding: 12px 0 6px;
+}
+.evidence summary {
+  font-size: 16px;
+}
+.evidence figure {
+  margin: 14px 0;
+}
+.evidence img {
+  width: min(100%, 320px);
+  display: block;
+  margin: auto;
+  border-radius: 10px;
+}
+.evidence figcaption {
+  margin-top: 10px;
+  color: var(--mist);
+}
+.basic :is(#menu, .motion, .filters, [data-open]) {
+  display: none;
+}
+.basic #cards {
+  display: block;
+}
+@media (max-width: 940px) {
+  .basic header {
+    position: relative;
+  }
+  .basic .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .basic nav {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    width: 100%;
+    order: 1;
+    padding: 0;
+  }
+}
+@media (min-width: 1900px) {
+  #home:before {
+    background-size:
+      100% 100%,
+      100% 100%,
+      auto 100%;
+    background-position:
+      center,
+      center,
+      center bottom;
+  }
+  #home:before {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black calc(50% - 830px),
+      black calc(50% + 830px),
+      transparent
+    );
   }
 }

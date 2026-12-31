@@ -57,6 +57,9 @@ document.addEventListener("focusin", (e) => {
   if (nav.classList.contains("open") && !e.target.closest("nav,#menu"))
     toggle(false);
 });
+matchMedia("(max-width: 940px)").addEventListener("change", () =>
+  toggle(false),
+);
 const links = all("nav a");
 function track() {
   $("header").classList.toggle("solid", scrollY > 25);
@@ -82,7 +85,7 @@ $("#cards").innerHTML = projects
 <div class="description"><div class="row"><h3>${p.title}</h3><small>Working demo</small></div>
 <p>${p.description}</p>
 <div class="tech">${p.tech}</div>
-<button class="inspect" data-open="${p.id}">Inspect project ${icon("out")}</button></div></article>`,
+<a class="inspect" href="#project-${p.id}" data-open="${p.id}" aria-label="Inspect project and case study for ${p.title}" aria-haspopup="dialog">Inspect project &amp; case study ${icon("out")}</a></div></article>`,
   )
   .join("");
 const categories = all(".filters [aria-pressed]"),
@@ -90,6 +93,7 @@ const categories = all(".filters [aria-pressed]"),
 let category = "All";
 function filter(value) {
   category = value;
+  $("#count").classList.add("sr");
   categories.forEach((b) =>
     b.setAttribute("aria-pressed", b.textContent === category),
   );
@@ -103,7 +107,8 @@ function filter(value) {
     if (show) total++;
   });
   $("#empty").hidden = total !== 0;
-  $("#count").textContent = total + " projects visible";
+  $("#count").textContent =
+    total + (total === 1 ? " project visible" : " projects visible");
 }
 categories.forEach((b) => (b.onclick = () => filter(b.textContent)));
 search.oninput = () => filter(category);
@@ -122,9 +127,11 @@ $("#empty button").onclick = () => {
   categories[0].focus();
 };
 const dialog = $("dialog");
+const defaultTitle = document.title;
 let cleanup;
 function inspect(id) {
   const p = projects.find((item) => item.id === id);
+  document.title = p.title + " | Project and case study | Naeem Sabir";
   $("#projectTitle").textContent = p.title;
   $("#app").innerHTML = p.html;
   $("#study").innerHTML = `<h3>Case study</h3><p>${p.description}</p>
@@ -132,12 +139,47 @@ function inspect(id) {
  <h4>Approach and scope</h4><p>${p.tech}. ${p.method}</p>
  <h4>Challenge and test</h4><p>${p.test}</p>
  <h4>Result and next step</h4><p>${p.lesson}</p>
- <a class="link" href="https://github.com/naeemsabir1/lahore-portfolio/blob/main/projects.js" target="_blank" rel="noopener noreferrer">View source on GitHub ${icon("out")}</a>`;
+ <details class="evidence"><summary>View test screenshot</summary>
+    <figure><img alt="${p.evidence}" loading="lazy" src="assets/${p.id}-test.webp"><figcaption>${p.evidence}</figcaption></figure></details>
+ <a class="link" href="https://github.com/naeemsabir1/lahore-portfolio/blob/main/projects.js#L${p.line}" target="_blank" rel="noopener noreferrer">View source on GitHub ${icon("out")}</a>`;
   cleanup = p.start();
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-all("[data-open]").forEach((b) => (b.onclick = () => inspect(b.dataset.open)));
+// Each example has a bookmarkable address. Back and Forward keep the dialog in sync.
+function routeProject() {
+  const project = projects.find((p) => location.hash === "#project-" + p.id);
+  if (dialog.open) {
+    cleanup?.();
+    dialog.close();
+  }
+  if (project) {
+    const origin = document.querySelector(
+      '.card [data-open="' + project.id + '"]',
+    );
+    if (!history.state?.fromPage) {
+      $("#projects").scrollIntoView({ behavior: "instant" });
+      origin.focus({ preventScroll: true });
+    }
+    inspect(project.id);
+  } else if (location.hash.startsWith("#project-")) {
+    history.replaceState(null, "", "#projects");
+    $("#projects").scrollIntoView();
+    $("#count").classList.remove("sr");
+    $("#count").textContent =
+      "That project is unavailable. Choose a project above.";
+  }
+}
+all("[data-open]").forEach((b) => {
+  b.setAttribute("aria-haspopup", "dialog");
+  b.onclick = (e) => {
+    if (b.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey))
+      return;
+    e.preventDefault();
+    history.pushState({ fromPage: true }, "", "#project-" + b.dataset.open);
+    inspect(b.dataset.open);
+  };
+});
 $(".close").onclick = () => dialog.close();
 dialog.addEventListener("click", (e) => {
   const r = dialog.getBoundingClientRect();
@@ -151,9 +193,17 @@ dialog.addEventListener("click", (e) => {
     dialog.close();
 });
 dialog.onclose = () => {
+  if (dialog.open) return;
   cleanup?.();
   $("#app").replaceChildren();
+  $("#study").replaceChildren();
+  document.title = defaultTitle;
+  if (location.hash.startsWith("#project-")) {
+    if (history.state?.fromPage) history.back();
+    else history.replaceState(null, "", "#projects");
+  }
 };
+window.addEventListener("hashchange", routeProject);
 
 // Validate in place. Only the visitor's mail client can send the draft.
 const form = $("#contactForm"),
@@ -199,3 +249,7 @@ form.onsubmit = (e) => {
   draft.replaceChildren("Draft ready. Nothing has been sent. ", link);
   link.focus();
 };
+form.hidden = false;
+document.body.classList.remove("basic");
+
+routeProject();

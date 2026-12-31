@@ -2,6 +2,9 @@
 const projects = [
   {
     id: "chai",
+    line: 83,
+    evidence:
+      "A 5% tip on Rs 1,000 brings the total to Rs 1,050. Three people each pay Rs 350.",
     title: "Chai Split",
     type: "Tools",
     alt: "A steaming cup of chai above Lahore at sunset",
@@ -23,6 +26,9 @@ const projects = [
   },
   {
     id: "pixel",
+    line: 125,
+    evidence:
+      "A quick drag from left to right fills all 12 cells in the top row. Undo removes the line in one step.",
     title: "Pixel Pad",
     type: "Creative",
     alt: "Pencil drawing a rainbow in a lavender sky",
@@ -31,8 +37,8 @@ const projects = [
     problem:
       "A student making an icon needs a small drawing surface that works without installing an editor.",
     method:
-      "A 12 by 12 array stores colours. Pointer positions map to cells using the visible canvas rectangle. Keyboard users can move with arrow keys and paint with Space. Undo restores the last stroke.",
-    test: "Resizing can shift a tap away from its intended cell. Scaling both coordinates against the displayed size keeps them aligned. Clear and undo restore the sample heart. A separate export canvas keeps grid lines out of the PNG.",
+      "An array stores 144 colours for a 12 by 12 grid. Pointer positions map to cells using the visible canvas rectangle. Keyboard users can move with arrow keys and paint with Space. Undo restores the last stroke.",
+    test: "A quick drag filled only three of 12 cells. Connecting consecutive pointer positions filled the entire row. Undo removed the line in one step. The export uses a second canvas so the PNG has no grid lines.",
     lesson:
       "A drawing can stay intact while the display changes size. The result is a 480 by 480 PNG on white. Closing the demo discards changes. I’d save a draft locally next.",
     html: `<div class="workbench pixel"><div class="tools">
@@ -44,6 +50,9 @@ const projects = [
   },
   {
     id: "focus",
+    line: 289,
+    evidence:
+      "The ten-second session ends at 00:00 with one completed session and a full progress bar.",
     title: "Focus Grove",
     type: "Study",
     alt: "Bright green seedling in a clay pot in a forest",
@@ -182,17 +191,32 @@ function drawPixels() {
     history.push(cells.slice());
     if (history.length > 60) history.shift();
   }
+  let previous = null;
   function paint(e) {
     const r = board.getBoundingClientRect();
     const x = Math.floor(((e.clientX - r.left) / r.width) * size),
       y = Math.floor(((e.clientY - r.top) / r.height) * size);
-    if (x < 0 || x >= size || y < 0 || y >= size) return;
+    if (x < 0 || x >= size || y < 0 || y >= size) {
+      previous = null;
+      return;
+    }
+    // A fast gesture can skip cells between pointer events. Walk the longer axis.
+    const from = previous || { x, y };
+    const dx = x - from.x,
+      dy = y - from.y;
+    const steps = Math.max(Math.abs(dx), Math.abs(dy), 1);
+    for (let i = 1; i <= steps; i++) {
+      const col = from.x + Math.round((dx * i) / steps);
+      const row = from.y + Math.round((dy * i) / steps);
+      cells[row * size + col] = ink;
+    }
+    previous = { x, y };
     cursor = y * size + x;
-    cells[cursor] = ink;
     render();
   }
   board.onpointerdown = (e) => {
-    if (!e.isPrimary) return;
+    if (!e.isPrimary || e.button !== 0) return;
+    previous = null;
     keyboard = false;
     painting = true;
     board.setPointerCapture(e.pointerId);
@@ -202,9 +226,18 @@ function drawPixels() {
   board.onpointermove = (e) => {
     if (painting && e.isPrimary) paint(e);
   };
-  board.onlostpointercapture = () => (painting = false);
+  board.onpointerup = (e) => {
+    if (e.isPrimary && painting) {
+      paint(e);
+      painting = false;
+    }
+  };
+  board.onlostpointercapture = board.onpointercancel = () => {
+    painting = false;
+    previous = null;
+  };
   board.onfocus = () => {
-    keyboard = true;
+    keyboard = !painting;
     render();
   };
   board.onblur = () => {
@@ -224,6 +257,9 @@ function drawPixels() {
     if (e.key === " ") {
       snapshot();
       cells[cursor] = ink;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      const rowStart = cursor - (cursor % size);
+      cursor = rowStart + (((cursor % size) + moves[e.key] + size) % size);
     } else cursor = (cursor + moves[e.key] + cells.length) % cells.length;
     render();
   };
@@ -266,7 +302,7 @@ function growPlant() {
       .join(":");
     const ratio = 1 - left / duration;
     $("progress").value = ratio;
-    $(".plant").style.transform = `scale(${1 + Math.floor(ratio * 4) * 0.11})`;
+    $(".plant").style.transform = `scale(${1 + Math.floor(ratio * 4) * 0.025})`;
     start.textContent = interval
       ? "Pause"
       : !left
@@ -291,7 +327,7 @@ function growPlant() {
     interval = null;
   }
   function tick() {
-    left = Math.max(0, end - Date.now());
+    left = Math.max(0, end - performance.now());
     if (!left) {
       stop();
       count++;
@@ -318,7 +354,7 @@ function growPlant() {
       return;
     }
     if (!left) left = duration;
-    end = Date.now() + left;
+    end = performance.now() + left;
     interval = setInterval(tick, 150);
     render();
   };
