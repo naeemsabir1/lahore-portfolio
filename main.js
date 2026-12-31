@@ -1,3 +1,4 @@
+/* Naeem Sabir | Web Technologies portfolio */
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const icons = {

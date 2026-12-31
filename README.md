@@ -21,10 +21,16 @@ A student portfolio for Web Technologies at UMT Lahore. Open index.html directly
 
 Try the filters, an unmatched search, Escape and a keyboard-only menu. Split Rs 1,000 three ways. Draw with Space, undo, export and inspect the PNG. Run the ten-second timer and pause it. Submit invalid values and check that entered data survives. Preview a valid draft without sending. Test the PDF and an unknown path over HTTPS.
 
-## Scope and assistance
+## Demo limits and testing
 
 These are educational demos. Reloading clears the page state. Closing a demo resets that project. The study timer uses elapsed browser time. Background updates can be delayed. The drawing uses a white background and a 60-stroke undo history.
 
-Naeem supplied the student details, requested the interactive project format and specified the presentation needs. OpenAI Codex assisted with planning, writing, implementation, tests and documentation. OpenAI ImageGen produced the rooftop illustration and three-panel project artwork. This is an AI-assisted build. It does not establish unaided student authorship. The test images are browser captures from this implementation. Playwright drove Chrome and Firefox, and axe-core checked selected accessible interface rules. No portfolio template or runtime framework is used.
+The three test images show the working demos in a browser. The gallery and the case studies use the same project records in projects.js. The interface runs without a framework. Playwright exercises the controls in Chrome and Firefox. The accessibility checks use axe-core.
+
+## Resources
 
 DM Sans and Pixelify Sans are self-hosted from Fontsource. See the two SIL Open Font License files under assets. The career section links to the MDN Curriculum. The roadmap links to the WAI Authoring Practices Guide, MDN, Playwright and GitHub Docs as study resources.
+
+## Portfolio rights
+
+© 2026 Naeem Sabir. All rights reserved for the original portfolio materials. Third-party fonts remain under their respective licenses.

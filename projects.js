@@ -1,8 +1,9 @@
+/* Naeem Sabir | Web Technologies portfolio */
 // Project records supply the gallery, live workbench and case study.
 const projects = [
   {
     id: "chai",
-    line: 83,
+    line: 84,
     evidence:
       "A 5% tip on Rs 1,000 brings the total to Rs 1,050. Three people each pay Rs 350.",
     title: "Chai Split",
@@ -26,7 +27,7 @@ const projects = [
   },
   {
     id: "pixel",
-    line: 125,
+    line: 126,
     evidence:
       "A quick drag from left to right fills all 12 cells in the top row. Undo removes the line in one step.",
     title: "Pixel Pad",
@@ -50,7 +51,7 @@ const projects = [
   },
   {
     id: "focus",
-    line: 289,
+    line: 290,
     evidence:
       "The ten-second session ends at 00:00 with one completed session and a full progress bar.",
     title: "Focus Grove",
