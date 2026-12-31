@@ -1080,3 +1080,28 @@ progress {
     animation: none;
   }
 }
+
+@media (min-width: 741px) and (max-width: 940px) {
+  .intro {
+    padding: 92px 0 194px;
+  }
+  #home:before {
+    background-size:
+      100% 100%,
+      100% 100%,
+      auto 64%;
+  }
+  .sky {
+    left: 45%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: arrive 0.48s ease-out;
+  }
+}
+@keyframes arrive {
+  from {
+    translate: 0 10px;
+  }
+}
