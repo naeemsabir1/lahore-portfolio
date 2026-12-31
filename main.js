@@ -129,6 +129,14 @@ $("#empty button").onclick = () => {
 const dialog = $("dialog");
 const defaultTitle = document.title;
 let cleanup;
+let returnTo;
+function restoreTrigger() {
+  if (!returnTo) return;
+  const { trigger, top } = returnTo;
+  returnTo = null;
+  window.scrollTo({ top, behavior: "instant" });
+  trigger.focus({ preventScroll: true });
+}
 function inspect(id) {
   const p = projects.find((item) => item.id === id);
   document.title = p.title + " | Project and case study | Naeem Sabir";
@@ -153,11 +161,14 @@ function routeProject() {
     cleanup?.();
     dialog.close();
   }
+  if (!project) restoreTrigger();
   if (project) {
     const origin = document.querySelector(
       '.card [data-open="' + project.id + '"]',
     );
-    if (!history.state?.fromPage) {
+    if (history.state?.fromPage) {
+      returnTo = { trigger: origin, top: window.scrollY };
+    } else {
       $("#projects").scrollIntoView({ behavior: "instant" });
       origin.focus({ preventScroll: true });
     }
@@ -176,6 +187,7 @@ all("[data-open]").forEach((b) => {
     if (b.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey))
       return;
     e.preventDefault();
+    returnTo = { trigger: b, top: window.scrollY };
     history.pushState({ fromPage: true }, "", "#project-" + b.dataset.open);
     inspect(b.dataset.open);
   };
